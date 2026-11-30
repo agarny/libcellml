@@ -1345,7 +1345,7 @@ std::string Generator::GeneratorImpl::generateOperatorCode(const std::string &op
         if (isRelationalOperator(astRightChild)
             || isLogicalOperator(astRightChild)
             || isPlusOperator(astRightChild)
-            || isMinusOperator(astRightChild)
+            || isMinusOperator(astLeftChild)
             || isTimesOperator(astRightChild)
             || isDivideOperator(astRightChild)
             || isPowerOperator(astRightChild)
