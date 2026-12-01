@@ -1069,10 +1069,6 @@ std::string Generator::GeneratorImpl::generateOperatorCode(const std::string &op
     auto astRightOperand = (astNegatedRightChild != nullptr) ? astNegatedRightChild : ast->rightChild();
     auto astLeftChildCode = generateCode(ast->leftChild());
     auto astRightChildCode = generateCode(astRightOperand);
-
-    // Look through any unary PLUS and double negation (see generatedAst()), so that we can determine what will actually
-    // be generated.
-
     auto astLeftChild = generatedAst(ast->leftChild());
     auto astRightChild = generatedAst(astRightOperand);
 
