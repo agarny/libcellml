@@ -29,7 +29,7 @@ static void expectUnaryMinMaxExample(const std::string &example, bool needMaxFun
     auto parser = libcellml::Parser::create();
     auto model = parser->parseModel(fileContents("generator/cellml_unary_min_max/" + example + ".cellml"));
 
-    EXPECT_NE(nullptr, model);
+    EXPECT_EQ(size_t(0), parser->issueCount());
 
     auto analyser = libcellml::Analyser::create();
 
