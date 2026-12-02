@@ -57,35 +57,35 @@ static void expectUnaryMinMaxExample(const std::string &example, bool needMaxFun
 
 } // namespace
 
-TEST(GeneratorUnaryMinMax, example01)
+TEST(GeneratorUnary, unaryMinMaxExample01)
 {
     // algebraicVariables[0] = min(voi);
 
     expectUnaryMinMaxExample("example_01", false);
 }
 
-TEST(GeneratorUnaryMinMax, example02)
+TEST(GeneratorUnary, unaryMinMaxExample02)
 {
     // algebraicVariables[0] = max(voi);
 
     expectUnaryMinMaxExample("example_02", false);
 }
 
-TEST(GeneratorUnaryMinMax, example03)
+TEST(GeneratorUnary, unaryMinMaxExample03)
 {
     // computedConstants[0] = 2.0*min(constants[1]+constants[0]);
 
     expectUnaryMinMaxExample("example_03", false);
 }
 
-TEST(GeneratorUnaryMinMax, example04)
+TEST(GeneratorUnary, unaryMinMaxExample04)
 {
     // computedConstants[0] = 2.0*max(constants[1]+constants[0]);
 
     expectUnaryMinMaxExample("example_04", false);
 }
 
-TEST(GeneratorUnaryMinMax, example05)
+TEST(GeneratorUnary, unaryMinMaxExample05)
 {
     // algebraicVariables[0] = max(min(voi), constants[0]);
 
