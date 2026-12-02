@@ -1402,9 +1402,9 @@ std::string Generator::GeneratorImpl::generateMinusUnaryCode(const AnalyserEquat
     // Determine whether parentheses should be added around the left code.
     // Note: we look through any unary PLUS and double negation (see generatedAst()) to determine what will actually be
     //       generated. Also, the code may start with a unary MINUS (i.e. the profile's minus string) or with a negative
-    //       number (whose sign is always '-', irrespective of the profile, see negatedOperand()). Either way, we want to
-    //       avoid two consecutive minus signs, e.g. -(-2.0*b) rather than --2.0*b (or  - -2.0*b with a minus string of
-    //       " - ").
+    //       number (whose sign is always '-', irrespective of the profile, see negatedOperand()). Either way, we want
+    //       to avoid two consecutive minus signs, e.g. -(-2.0*b) rather than --2.0*b (or  - -2.0*b with a minus string
+    //       of " - ").
 
     auto astLeftChild = generatedAst(ast->leftChild());
 
