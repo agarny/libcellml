@@ -118,7 +118,7 @@ void computeVariables(double voi, double *states, double *rates, double *constan
     algebraicVariables[7] = voi+(voi > 5.5);
     algebraicVariables[8] = -(voi+constants[0]);
     algebraicVariables[9] = -voi*constants[0];
-    algebraicVariables[10] = voi-(-constants[0]);
+    algebraicVariables[10] = voi+constants[0];
     algebraicVariables[11] = pow(constants[0], 1.0/(voi+constants[0]));
     algebraicVariables[12] = constants[0] || ((voi > 5.5) && constants[0]);
 }

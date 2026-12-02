@@ -94,6 +94,6 @@ def compute_variables(voi, states, rates, constants, computed_constants, algebra
     algebraic_variables[7] = voi+gt_func(voi, 5.5)
     algebraic_variables[8] = -(voi+constants[0])
     algebraic_variables[9] = -voi*constants[0]
-    algebraic_variables[10] = voi-(-constants[0])
+    algebraic_variables[10] = voi+constants[0]
     algebraic_variables[11] = pow(constants[0], 1.0/(voi+constants[0]))
     algebraic_variables[12] = or_func(constants[0], and_func(gt_func(voi, 5.5), constants[0]))

@@ -57,7 +57,7 @@ def compute_computed_constants(voi, states, rates, constants, computed_constants
 
 
 def compute_rates(voi, states, rates, constants, computed_constants, algebraic_variables):
-    rates[0] = constants[1]-(-constants[0])
+    rates[0] = constants[1]+constants[0]
 
 
 def compute_variables(voi, states, rates, constants, computed_constants, algebraic_variables):
