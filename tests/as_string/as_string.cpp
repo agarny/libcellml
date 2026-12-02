@@ -27,7 +27,7 @@ TEST(AsString, issueLevel)
 
 TEST(AsString, issueReferenceRule)
 {
-    EXPECT_EQ("", libcellml::Issue::referenceRuleAsString(libcellml::Issue::ReferenceRule::UNDEFINED));
+    EXPECT_EQ("undefined", libcellml::Issue::referenceRuleAsString(libcellml::Issue::ReferenceRule::UNDEFINED));
     EXPECT_EQ("xml", libcellml::Issue::referenceRuleAsString(libcellml::Issue::ReferenceRule::XML));
     EXPECT_EQ("xml_unexpected_element", libcellml::Issue::referenceRuleAsString(libcellml::Issue::ReferenceRule::XML_UNEXPECTED_ELEMENT));
     EXPECT_EQ("xml_unexpected_character", libcellml::Issue::referenceRuleAsString(libcellml::Issue::ReferenceRule::XML_UNEXPECTED_CHARACTER));
@@ -45,6 +45,12 @@ TEST(AsString, issueReferenceRule)
     EXPECT_EQ("import_child", libcellml::Issue::referenceRuleAsString(libcellml::Issue::ReferenceRule::IMPORT_CHILD));
     EXPECT_EQ("import_equivalent_infoset", libcellml::Issue::referenceRuleAsString(libcellml::Issue::ReferenceRule::IMPORT_EQUIVALENT_INFOSET));
     EXPECT_EQ("import_units_element", libcellml::Issue::referenceRuleAsString(libcellml::Issue::ReferenceRule::IMPORT_UNITS_ELEMENT));
+    EXPECT_EQ("import_units_name", libcellml::Issue::referenceRuleAsString(libcellml::Issue::ReferenceRule::IMPORT_UNITS_NAME));
+    EXPECT_EQ("import_units_name_value", libcellml::Issue::referenceRuleAsString(libcellml::Issue::ReferenceRule::IMPORT_UNITS_NAME_VALUE));
+    EXPECT_EQ("import_units_name_unique", libcellml::Issue::referenceRuleAsString(libcellml::Issue::ReferenceRule::IMPORT_UNITS_NAME_UNIQUE));
+    EXPECT_EQ("import_units_units_reference", libcellml::Issue::referenceRuleAsString(libcellml::Issue::ReferenceRule::IMPORT_UNITS_UNITS_REFERENCE));
+    EXPECT_EQ("import_units_units_reference_value", libcellml::Issue::referenceRuleAsString(libcellml::Issue::ReferenceRule::IMPORT_UNITS_UNITS_REFERENCE_VALUE));
+    EXPECT_EQ("import_units_units_reference_value_target", libcellml::Issue::referenceRuleAsString(libcellml::Issue::ReferenceRule::IMPORT_UNITS_UNITS_REFERENCE_VALUE_TARGET));
     EXPECT_EQ("import_component_element", libcellml::Issue::referenceRuleAsString(libcellml::Issue::ReferenceRule::IMPORT_COMPONENT_ELEMENT));
     EXPECT_EQ("import_component_name", libcellml::Issue::referenceRuleAsString(libcellml::Issue::ReferenceRule::IMPORT_COMPONENT_NAME));
     EXPECT_EQ("import_component_name_value", libcellml::Issue::referenceRuleAsString(libcellml::Issue::ReferenceRule::IMPORT_COMPONENT_NAME_VALUE));
@@ -54,6 +60,7 @@ TEST(AsString, issueReferenceRule)
     EXPECT_EQ("import_component_component_reference_target", libcellml::Issue::referenceRuleAsString(libcellml::Issue::ReferenceRule::IMPORT_COMPONENT_COMPONENT_REFERENCE_TARGET));
     EXPECT_EQ("units_element", libcellml::Issue::referenceRuleAsString(libcellml::Issue::ReferenceRule::UNITS_ELEMENT));
     EXPECT_EQ("units_name", libcellml::Issue::referenceRuleAsString(libcellml::Issue::ReferenceRule::UNITS_NAME));
+    EXPECT_EQ("units_name_unique", libcellml::Issue::referenceRuleAsString(libcellml::Issue::ReferenceRule::UNITS_NAME_UNIQUE));
     EXPECT_EQ("units_name_value", libcellml::Issue::referenceRuleAsString(libcellml::Issue::ReferenceRule::UNITS_NAME_VALUE));
     EXPECT_EQ("units_standard", libcellml::Issue::referenceRuleAsString(libcellml::Issue::ReferenceRule::UNITS_STANDARD));
     EXPECT_EQ("units_child", libcellml::Issue::referenceRuleAsString(libcellml::Issue::ReferenceRule::UNITS_CHILD));
@@ -166,6 +173,12 @@ TEST(AsString, issueReferenceRule)
     EXPECT_EQ("generator_externally_needed_variable_always_tracked", libcellml::Issue::referenceRuleAsString(libcellml::Issue::ReferenceRule::GENERATOR_EXTERNALLY_NEEDED_VARIABLE_ALWAYS_TRACKED));
     EXPECT_EQ("generator_externally_needed_variable_not_untrackable", libcellml::Issue::referenceRuleAsString(libcellml::Issue::ReferenceRule::GENERATOR_EXTERNALLY_NEEDED_VARIABLE_NOT_UNTRACKABLE));
     EXPECT_EQ("unspecified", libcellml::Issue::referenceRuleAsString(libcellml::Issue::ReferenceRule::UNSPECIFIED));
+}
+
+TEST(AsString, issueReferenceRuleInvalid)
+{
+    EXPECT_THROW(libcellml::Issue::referenceRuleAsString(static_cast<libcellml::Issue::ReferenceRule>(-1)), std::out_of_range);
+    EXPECT_THROW(libcellml::Issue::referenceRuleAsString(static_cast<libcellml::Issue::ReferenceRule>(static_cast<int>(libcellml::Issue::ReferenceRule::UNSPECIFIED) + 1)), std::out_of_range);
 }
 
 TEST(AsString, unitsPrefix)

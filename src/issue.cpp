@@ -16,7 +16,8 @@ limitations under the License.
 
 #include "libcellml/issue.h"
 
-#include <iterator>
+#include <array>
+#include <stdexcept>
 
 #include "issue_p.h"
 #include "utilities.h"
@@ -103,7 +104,7 @@ struct RuleInformation
 };
 
 static constexpr RuleInformation ruleToInformation[] = {
-    {Issue::ReferenceRule::UNDEFINED, "", "", "", ""},
+    {Issue::ReferenceRule::UNDEFINED, "UNDEFINED", "", "", ""},
 
     // Validation errors related to the CellML Specification:
     {Issue::ReferenceRule::XML, "XML", "1.2.1.1", baseSpecificationUrl, "specA02"},
@@ -264,37 +265,51 @@ static constexpr RuleInformation ruleToInformation[] = {
     {Issue::ReferenceRule::GENERATOR_EXTERNALLY_NEEDED_VARIABLE_ALWAYS_TRACKED, "GENERATOR_EXTERNALLY_NEEDED_VARIABLE_ALWAYS_TRACKED", "", docsUrl, ""},
     {Issue::ReferenceRule::GENERATOR_EXTERNALLY_NEEDED_VARIABLE_NOT_UNTRACKABLE, "GENERATOR_EXTERNALLY_NEEDED_VARIABLE_NOT_UNTRACKABLE", "", docsUrl, ""},
 
-    // Placeholder:
-    {Issue::ReferenceRule::UNSPECIFIED, "UNSPECIFIED", "", "", ""}
+    // Placeholder for further references:
+    {Issue::ReferenceRule::UNSPECIFIED, "UNSPECIFIED", "", "", ""},
 };
-
-static const RuleInformation &ruleInformation(Issue::ReferenceRule rule)
-{
-    return ruleToInformation[static_cast<size_t>(rule)];
-}
 
 std::string Issue::referenceRuleAsString(ReferenceRule rule)
 {
-    std::string data = ruleInformation(rule).name;
-    std::transform(data.begin(), data.end(), data.begin(), [](unsigned char c) { return std::tolower(c); });
-    return data;
+    static const auto names = [] {
+        std::array<std::string, std::size(ruleToInformation)> res;
+
+        for (size_t i = 0; i < res.size(); ++i) {
+            res[i] = ruleToInformation[i].name;
+
+            for (auto &c : res[i]) {
+                if ((c >= 'A') && (c <= 'Z')) {
+                    c = static_cast<char>(c - 'A' + 'a');
+                }
+            }
+        }
+
+        return res;
+    }();
+
+    const auto index = static_cast<size_t>(rule);
+
+    if (index >= names.size()) {
+        throw std::out_of_range("Issue::referenceRuleAsString: invalid reference rule.");
+    }
+
+    return names[index];
 }
 
 std::string Issue::referenceHeading() const
 {
-    return ruleInformation(referenceRule()).heading;
+    return ruleToInformation[static_cast<size_t>(referenceRule())].heading;
 }
 
 std::string Issue::url() const
 {
-    const auto &information = ruleInformation(referenceRule());
-    std::string baseUrl = information.baseUrl;
+    const auto information = ruleToInformation[static_cast<size_t>(referenceRule())];
 
     if (*information.heading == '\0') {
-        return baseUrl + "?issue=" + information.name;
+        return std::string(information.baseUrl) + "?issue=" + information.name;
     }
 
-    return baseUrl + information.page + ".html?issue=" + information.name;
+    return std::string(information.baseUrl) + information.page + ".html?issue=" + information.name;
 }
 
 } // namespace libcellml
