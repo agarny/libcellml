@@ -228,12 +228,12 @@ TEST(GeneratorUnary, unaryMinusDoubleNegation)
     profile->setHasPowerOperator(true);
     profile->setPowerString("^");
 
-    EXPECT_EQ_FILE_CONTENTS("generator/cellml_unary_minus_double_negation/model_power.out", generator->implementationCode(analyserModel));
+    EXPECT_EQ_FILE_CONTENTS("generator/cellml_unary_minus_double_negation/model_power.out", generator->implementationCode(analyserModel, profile));
 
     profile->setHasNotOperator(false);
     profile->setNotString("not");
 
-    EXPECT_EQ_FILE_CONTENTS("generator/cellml_unary_minus_double_negation/model_power_not.out", generator->implementationCode(analyserModel));
+    EXPECT_EQ_FILE_CONTENTS("generator/cellml_unary_minus_double_negation/model_power_not.out", generator->implementationCode(analyserModel, profile));
 }
 
 TEST(GeneratorUnary, unaryMinusNegativeNumberOperand)
@@ -265,5 +265,5 @@ TEST(GeneratorUnary, unaryMinusNegativeNumberOperand)
 
     profile->setMinusString(" - ");
 
-    EXPECT_EQ_FILE_CONTENTS("generator/cellml_unary_minus_negative_number_operand/model.out", generator->implementationCode(analyserModel));
+    EXPECT_EQ_FILE_CONTENTS("generator/cellml_unary_minus_negative_number_operand/model.out", generator->implementationCode(analyserModel, profile));
 }

@@ -1,11 +1,11 @@
-/* The content of this file was generated using the C profile of libCellML 0.7.2. */
+/* The content of this file was generated using a modified C profile of libCellML 0.7.2. */
 
 #include "model.h"
 
 #include <math.h>
 #include <stdlib.h>
 
-const char VERSION[] = "0.8.1";
+const char VERSION[] = "0.8.1.post0";
 const char LIBCELLML_VERSION[] = "0.7.2";
 
 const size_t STATE_COUNT = 1;
@@ -146,7 +146,7 @@ void computeComputedConstants(double voi, double *states, double *rates, double 
 {
     computedConstants[0] = constants[0];
     computedConstants[1] = -constants[0];
-    computedConstants[3] = pow(!constants[0], 1.0/constants[0]);
+    computedConstants[3] = not(constants[0])^(1.0/constants[0]);
 }
 
 void computeRates(double voi, double *states, double *rates, double *constants, double *computedConstants, double *algebraicVariables)
@@ -171,7 +171,7 @@ void computeVariables(double voi, double *states, double *rates, double *constan
     algebraicVariables[12] = (voi-constants[0])*voi;
     algebraicVariables[13] = voi-(voi+constants[0]);
     algebraicVariables[14] = -(voi+constants[0]);
-    algebraicVariables[15] = !(voi+constants[0]);
+    algebraicVariables[15] = not(voi+constants[0]);
     algebraicVariables[16] = (voi > 5.5) && constants[0];
     algebraicVariables[17] = constants[0]-voi;
     algebraicVariables[18] = voi+((voi > 5.5) && constants[0]);
@@ -184,13 +184,13 @@ void computeVariables(double voi, double *states, double *rates, double *constan
     algebraicVariables[25] = (voi > 5.5)?constants[0]:1.0;
     algebraicVariables[26] = voi+constants[0];
     algebraicVariables[27] = sin(voi+constants[0]);
-    algebraicVariables[28] = pow(voi+constants[0], voi*constants[0]);
+    algebraicVariables[28] = (voi+constants[0])^(voi*constants[0]);
     algebraicVariables[29] = sqrt(voi+constants[0]);
-    algebraicVariables[30] = pow(voi+constants[0], 1.0/(voi*constants[0]));
+    algebraicVariables[30] = (voi+constants[0])^(1.0/(voi*constants[0]));
     algebraicVariables[31] = voi*((voi > 5.5) && constants[0]);
-    algebraicVariables[32] = voi*!constants[0];
-    algebraicVariables[33] = voi*pow(voi, constants[0]);
-    algebraicVariables[34] = voi*pow(voi, 1.0/constants[0]);
+    algebraicVariables[32] = voi*not(constants[0]);
+    algebraicVariables[33] = voi*voi^constants[0];
+    algebraicVariables[34] = voi*voi^(1.0/constants[0]);
     algebraicVariables[35] = voi*((voi > 5.5)?constants[0]:1.0);
     algebraicVariables[36] = voi+(voi-constants[0]);
     algebraicVariables[37] = (voi > 5.5) < constants[0];
@@ -200,13 +200,13 @@ void computeVariables(double voi, double *states, double *rates, double *constan
     algebraicVariables[41] = voi < ((voi > 5.5) && constants[0]);
     algebraicVariables[42] = voi < ((voi > 5.5)?constants[0]:1.0);
     algebraicVariables[43] = voi < voi*constants[0];
-    algebraicVariables[44] = pow(!constants[0], voi);
-    algebraicVariables[45] = pow(pow(voi, constants[0]), voi);
-    algebraicVariables[46] = pow(pow(voi, 1.0/constants[0]), voi);
-    algebraicVariables[47] = pow(sin(voi), voi);
-    algebraicVariables[48] = pow(pow(voi, constants[0]), 1.0/constants[0]);
-    algebraicVariables[49] = pow(pow(voi, 1.0/constants[0]), 1.0/constants[0]);
-    algebraicVariables[50] = pow(sin(voi), 1.0/constants[0]);
+    algebraicVariables[44] = not(constants[0])^voi;
+    algebraicVariables[45] = (voi^constants[0])^voi;
+    algebraicVariables[46] = (voi^(1.0/constants[0]))^voi;
+    algebraicVariables[47] = sin(voi)^voi;
+    algebraicVariables[48] = (voi^constants[0])^(1.0/constants[0]);
+    algebraicVariables[49] = (voi^(1.0/constants[0]))^(1.0/constants[0]);
+    algebraicVariables[50] = sin(voi)^(1.0/constants[0]);
     algebraicVariables[51] = (voi > 5.5)?((voi > 5.5)?constants[0]:1.0):2.0;
     algebraicVariables[52] = ((voi > 5.5)?1.0:0.0)?constants[0]:2.0;
 }
