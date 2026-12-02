@@ -102,7 +102,7 @@ XmlDoc::~XmlDoc()
 
 void XmlDoc::parse(const std::string &input, bool keepBlanks)
 {
-    xmlInitParser();
+    initialiseLibxml2();
     int options = keepBlanks ? 0 : XML_PARSE_NOBLANKS;
     xmlParserCtxtPtr context = xmlNewParserCtxt();
     context->_private = reinterpret_cast<void *>(this);
