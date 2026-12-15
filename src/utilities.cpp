@@ -724,21 +724,40 @@ ComponentNameMap createComponentNamesMap(const ComponentPtr &component)
     return nameMap;
 }
 
-std::vector<UnitsPtr> referencedUnits(const ModelPtr &model, const UnitsPtr &units)
+std::vector<UnitsPtr> referencedUnits(const UnitsPtr &units, std::vector<UnitsPtr> &visiting)
 {
     std::vector<UnitsPtr> requiredUnits;
+    if (std::find(visiting.begin(), visiting.end(), units) != visiting.end()) {
+        return requiredUnits;
+    }
+    visiting.push_back(units);
+
+    auto model = owningModel(units);
+    if (model == nullptr) {
+        return requiredUnits;
+    }
 
     for (size_t index = 0; index < units->unitCount(); ++index) {
         const std::string ref = units->unitAttributeReference(index);
         if (!isStandardUnitName(ref)) {
             auto refUnits = model->units(ref);
-            auto requiredUnitsUnits = referencedUnits(model, refUnits);
+            if (refUnits == nullptr) {
+                continue;
+            }
+            auto requiredUnitsUnits = referencedUnits(refUnits, visiting);
             requiredUnits.insert(requiredUnits.end(), requiredUnitsUnits.begin(), requiredUnitsUnits.end());
             requiredUnits.push_back(refUnits);
         }
     }
+    visiting.pop_back();
 
     return requiredUnits;
+}
+
+std::vector<UnitsPtr> referencedUnits(const UnitsPtr &units)
+{
+    std::vector<UnitsPtr> visiting;
+    return referencedUnits(units, visiting);
 }
 
 std::vector<UnitsPtr> unitsUsed(const ModelPtr &model, const ComponentConstPtr &component)
@@ -753,7 +772,7 @@ std::vector<UnitsPtr> unitsUsed(const ModelPtr &model, const ComponentConstPtr &
         if ((u != nullptr) && !isStandardUnitName(u->name()) && (model != nullptr)) {
             auto modelUnits = model->units(u->name());
             auto availableUnits = modelUnits ? modelUnits : u;
-            auto requiredUnits = referencedUnits(model, availableUnits);
+            auto requiredUnits = referencedUnits(availableUnits);
             usedUnits.insert(usedUnits.end(), requiredUnits.begin(), requiredUnits.end());
             usedUnits.push_back(availableUnits);
         } else if (model == nullptr) {
@@ -770,7 +789,7 @@ std::vector<UnitsPtr> unitsUsed(const ModelPtr &model, const ComponentConstPtr &
             // We have used a units in the math but it is not defined in the given model, so send back a units that isn't defined.
             u = Units::create(unitsName);
         } else {
-            auto requiredUnits = referencedUnits(model, u);
+            auto requiredUnits = referencedUnits(u);
             usedUnits.insert(usedUnits.end(), requiredUnits.begin(), requiredUnits.end());
         }
         usedUnits.push_back(u);
